@@ -130,7 +130,7 @@ def merge(results: list[tuple[Path, Path, str]], output_path: Path):
     writer = PdfWriter()
     for _, out, _ in sorted(results, key=lambda r: r[1].name):
         writer.append(str(out))
-    writer.compress_identical_objects(remove_identicals=True, remove_orphans=True)
+    writer.compress_identical_objects()
     with open(output_path, "wb") as f:
         writer.write(f)
 
