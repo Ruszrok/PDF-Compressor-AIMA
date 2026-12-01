@@ -53,7 +53,7 @@ def compress_pdf_lossless(input_path: Path, output_path: Path) -> bool:
     for page in writer.pages:
         page.compress_content_streams()
 
-    writer.compress_identical_objects(remove_identicals=True, remove_orphans=True)
+    writer.compress_identical_objects()
 
     with open(output_path, "wb") as f:
         writer.write(f)
